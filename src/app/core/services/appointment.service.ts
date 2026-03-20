@@ -9,11 +9,8 @@ import { Observable, of, tap, delay } from 'rxjs';
 export class AppointmentService {
   private readonly storage = inject(StorageService);
   private readonly STORAGE_KEY = 'appointments';
-
-  // State using Signals
   private _appointments = signal<Appointment[]>(this.storage.getItem<Appointment[]>(this.STORAGE_KEY) || []);
-  
-  // Expose signal as readonly
+
   appointments = this._appointments.asReadonly();
 
   getAppointmentsByStudent(studentId: string): Observable<Appointment[]> {
@@ -25,14 +22,14 @@ export class AppointmentService {
     const current = this._appointments();
     const updated = [...current, appointment];
     this.updateState(updated);
-    
+
     return of(appointment).pipe(delay(1000));
   }
 
   cancelAppointment(appointmentId: string): Observable<boolean> {
     const updated = this._appointments().filter(a => a.id !== appointmentId);
     this.updateState(updated);
-    
+
     return of(true).pipe(delay(500));
   }
 

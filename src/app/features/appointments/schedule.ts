@@ -23,7 +23,6 @@ import { Appointment } from '../../core/models/models';
        @for (session of appointments(); track session.id) {
          <div class="bg-white dark:bg-zinc-900/50 border border-zinc-200 dark:border-zinc-800 p-8 rounded-[2.5rem] flex items-center justify-between shadow-sm hover:shadow-xl transition-all duration-300 group">
            <div class="flex items-center gap-10">
-              <!-- Date Badge -->
               <div class="flex items-center gap-6">
                  <div class="w-20 h-20 bg-zinc-50 dark:bg-zinc-800 rounded-3xl flex flex-col items-center justify-center border-l-8 border-indigo-600 shadow-md group-hover:scale-105 transition-transform duration-500">
                     <span class="text-xs uppercase font-black text-zinc-400 mb-1 leading-none">{{ session.date.split('-')[1] }}</span>
@@ -35,8 +34,6 @@ import { Appointment } from '../../core/models/models';
                     <p class="text-lg font-bold text-zinc-900 dark:text-zinc-100">🕒 {{ session.time }}</p>
                  </div>
               </div>
-
-              <!-- Content -->
               <div class="max-w-md">
                  <h4 class="text-xl font-extrabold text-zinc-900 dark:text-zinc-50 mb-1 flex items-center gap-2">
                    {{ session.mentorName }}
@@ -47,7 +44,7 @@ import { Appointment } from '../../core/models/models';
            </div>
 
            <div class="flex items-center gap-3">
-              <button (click)="onCancel(session.id)" 
+              <button (click)="onCancel(session.id)"
                       class="h-14 px-6 bg-red-50 hover:bg-red-500 text-red-500 hover:text-white text-sm font-bold rounded-2xl transition-all shadow-sm active:scale-95 flex items-center gap-2">
                  <span>Cancelar</span>
                  <span class="text-xs">✕</span>

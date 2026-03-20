@@ -10,7 +10,7 @@ export class StorageService {
 
   getItem<T>(key: string): T | null {
     if (!this.isBrowser) return null;
-    
+
     const data = localStorage.getItem(key);
     if (!data) return null;
     try {

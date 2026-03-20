@@ -10,17 +10,12 @@ import { Observable, of, tap, delay, throwError } from 'rxjs';
 export class AuthService {
   private readonly router = inject(Router);
   private readonly storage = inject(StorageService);
-
-  // Signal for the currentUser state
   private _currentUser = signal<User | null>(this.storage.getItem<User>('user'));
 
-  // Public computed values derived from the user signal
   currentUser = computed(() => this._currentUser());
   isAuthenticated = computed(() => !!this._currentUser());
 
-  // Simulating login - usually would call an API
   login(email: string, password: string): Observable<AuthResponse> {
-    // Normal validation for demo
     if (email === 'student@mentor.com' && password === '123456') {
       const mockResult: AuthResponse = {
         token: 'fake-jwt-token-' + Math.random().toString(36).substring(7),
@@ -37,7 +32,7 @@ export class AuthService {
       };
 
       return of(mockResult).pipe(
-        delay(1000), // Simulate network delay
+        delay(1000),
         tap(res => this.setSession(res))
       );
     }

@@ -9,9 +9,8 @@ import { Mentor } from '../../core/models/models';
   template: `
     <div class="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-3xl p-6 shadow-sm hover:shadow-xl transition-all duration-300 group">
       <div class="flex items-start space-x-4">
-        <!-- Avatar Wrapper -->
         <div class="relative">
-          <img [src]="mentor.avatarUrl" [alt]="mentor.name" 
+          <img [src]="mentor.avatarUrl" [alt]="mentor.name"
                class="w-20 h-20 rounded-2xl object-cover ring-4 ring-indigo-50 dark:ring-indigo-950/30 group-hover:scale-105 transition-transform">
           <div class="absolute -bottom-2 -right-2 bg-indigo-600 text-white text-[10px] font-bold px-2 py-1 rounded-lg border-2 border-white dark:border-zinc-900 shadow-md">
             {{ mentor.rating }} ★
@@ -28,7 +27,7 @@ import { Mentor } from '../../core/models/models';
           <p class="text-indigo-600 dark:text-indigo-400 font-medium text-sm mt-0.5 italic">
             {{ mentor.specialty }}
           </p>
-          
+
           <div class="flex flex-wrap gap-1.5 mt-3">
             @for (cat of mentor.categories; track cat) {
                <span class="text-[11px] font-medium bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 px-2.5 py-1 rounded-lg shrink-0">
@@ -41,8 +40,8 @@ import { Mentor } from '../../core/models/models';
 
       <div class="mt-6 pt-5 border-t border-zinc-100 dark:border-zinc-800/50 flex items-center justify-between">
          <div class="text-xs text-zinc-500 dark:text-zinc-500 font-medium">
-           Invista em você <br/> 
-           <span class="text-lg font-bold text-zinc-900 dark:text-zinc-100">R$ {{ mentor.pricePerHour }}</span> 
+           Invista em você <br/>
+           <span class="text-lg font-bold text-zinc-900 dark:text-zinc-100">R$ {{ mentor.pricePerHour }}</span>
            <span class="text-zinc-400 font-normal">/hora</span>
          </div>
          <button (click)="select.emit(mentor)"

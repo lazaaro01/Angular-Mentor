@@ -18,7 +18,6 @@ import { Router } from '@angular/router';
          </div>
        </div>
 
-       <!-- Filters -->
        <div class="mt-10 flex flex-wrap items-center gap-3">
           <button (click)="filterBy('All')" [class.active]="selectedCategory() === 'All'"
                   class="px-6 h-12 rounded-2xl font-bold transition-all border-2 border-transparent bg-white dark:bg-zinc-900 text-zinc-500 hover:text-indigo-600 [&.active]:bg-indigo-600 [&.active]:text-white shadow-sm [&.active]:shadow-lg [&.active]:shadow-indigo-400/20">
@@ -56,11 +55,11 @@ export class MentorsListComponent {
   private readonly router = inject(Router);
 
   selectedCategory = signal<string>('All');
-  
+
   filteredMentors = computed(() => {
     const category = this.selectedCategory();
     const mentors = this.mentorService.mentorsList();
-    
+
     if (category === 'All') return mentors;
     return mentors.filter(m => m.categories.includes(category));
   });
@@ -70,7 +69,6 @@ export class MentorsListComponent {
   }
 
   onSelectMentor(mentor: Mentor): void {
-    // Redireciona para o agendamento
     this.router.navigate(['/mentors/book', mentor.id]);
   }
 }

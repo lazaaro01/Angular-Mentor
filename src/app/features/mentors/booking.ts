@@ -20,14 +20,13 @@ import { Mentor, Appointment } from '../../core/models/models';
 
        @if (mentor()) {
           <div class="grid grid-cols-1 lg:grid-cols-3 gap-12 items-start">
-             <!-- Mentor Sidebar Info -->
              <div class="bg-indigo-600 rounded-[2.5rem] p-10 text-white shadow-2xl shadow-indigo-400/20 text-center relative overflow-hidden group">
                 <div class="relative z-10">
                   <img [src]="mentor()?.avatarUrl" class="w-32 h-32 rounded-3xl mx-auto mb-6 object-cover border-4 border-white transform group-hover:rotate-6 transition-transform shadow-xl">
                   <h3 class="text-2xl font-bold">{{ mentor()?.name }}</h3>
                   <p class="text-indigo-200 text-sm font-medium">{{ mentor()?.specialty }}</p>
                   <p class="mt-4 text-xs font-bold bg-indigo-500/30 py-2 px-4 rounded-xl inline-block uppercase tracking-widest">{{ mentor()?.level }}</p>
-                  
+
                   <div class="mt-10 pt-8 border-t border-indigo-400/30 text-left">
                     <p class="text-xs uppercase font-black text-indigo-300 mb-2">Descrição</p>
                     <p class="text-sm font-medium leading-relaxed opacity-90">{{ mentor()?.description }}</p>
@@ -36,21 +35,18 @@ import { Mentor, Appointment } from '../../core/models/models';
                 <div class="absolute -left-10 -top-10 w-40 h-40 bg-indigo-400/20 rounded-full blur-3xl rounded-full"></div>
              </div>
 
-             <!-- Booking Form -->
              <div class="lg:col-span-2 bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 p-12 rounded-[2.5rem] shadow-sm transform hover:scale-[1.005] transition-transform duration-500">
                 <form [formGroup]="bookingForm" (ngSubmit)="onSubmit()" class="flex flex-col space-y-8">
                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-8">
-                      <!-- Date Selection -->
                       <div>
                         <label class="block text-sm font-bold text-zinc-500 mb-3 px-1 uppercase tracking-wider">Selecione o Dia</label>
-                        <input type="date" formControlName="date" 
+                        <input type="date" formControlName="date"
                                class="w-full h-14 px-6 bg-zinc-50 dark:bg-zinc-800/50 border-2 border-transparent focus:border-indigo-600 rounded-2xl outline-none transition-all font-bold text-zinc-900 dark:text-zinc-50">
                         @if (bookingForm.get('date')?.touched && bookingForm.get('date')?.invalid) {
                            <p class="text-xs text-red-500 font-black mt-2 px-2 uppercase tracking-tighter">Escolha uma data válida.</p>
                         }
                       </div>
 
-                      <!-- Time Selection -->
                       <div>
                         <label class="block text-sm font-bold text-zinc-500 mb-3 px-1 uppercase tracking-wider">Horário Disponível</label>
                         <select formControlName="time"
@@ -64,8 +60,6 @@ import { Mentor, Appointment } from '../../core/models/models';
                         </select>
                       </div>
                    </div>
-
-                   <!-- Topic Selection -->
                    <div>
                       <label class="block text-sm font-bold text-zinc-500 mb-3 px-1 uppercase tracking-wider">O que deseja aprender?</label>
                       <textarea formControlName="topic" placeholder="Ex: Preciso de ajuda em arquitetura de microsserviços com Node..."
@@ -81,7 +75,7 @@ import { Mentor, Appointment } from '../../core/models/models';
                    }
 
                    <div class="pt-6">
-                      <button type="submit" 
+                      <button type="submit"
                               [disabled]="bookingForm.invalid || isLoading()"
                               class="w-full h-16 bg-indigo-600 hover:bg-indigo-700 disabled:opacity-50 text-white text-xl font-black rounded-3xl shadow-2xl shadow-indigo-600/30 active:scale-95 transition-all flex items-center justify-center space-x-4">
                          @if (isLoading()) {
@@ -139,7 +133,7 @@ export class BookingComponent implements OnInit {
       if (!user) return;
 
       this.isLoading.set(true);
-      
+
       const newApp: Appointment = {
         id: Math.random().toString(36).substring(7),
         mentorId: this.mentor()!.id,

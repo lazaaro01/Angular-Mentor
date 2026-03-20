@@ -57,7 +57,6 @@ export class MentorService {
     }
   ];
 
-  // Using signals for easy state management in the UI
   private _mentors = signal<Mentor[]>(this.MOCK_MENTORS);
   mentorsList = computed(() => this._mentors());
 

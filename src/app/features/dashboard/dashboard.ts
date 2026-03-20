@@ -28,7 +28,6 @@ import { RouterLink } from '@angular/router';
          </div>
       </header>
 
-      <!-- Stats Grid -->
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
          <div class="bg-indigo-600 rounded-[2rem] p-8 text-white shadow-2xl shadow-indigo-400/20 group hover:scale-[1.02] transition-transform duration-300 relative overflow-hidden">
             <div class="absolute -right-4 -bottom-4 w-32 h-32 bg-indigo-500/20 rounded-full blur-2xl group-hover:scale-150 transition-transform duration-700"></div>
@@ -52,7 +51,6 @@ import { RouterLink } from '@angular/router';
     </div>
     }
 
-    <!-- Next Session Banner -->
     <section>
        <div class="flex items-baseline justify-between mb-6">
           <h3 class="text-2xl font-black text-zinc-900 dark:text-zinc-100 tracking-tight">Próximas Sessões</h3>

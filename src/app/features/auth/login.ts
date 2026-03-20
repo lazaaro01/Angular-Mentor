@@ -10,7 +10,6 @@ import { AuthService } from '../../core/services/auth.service';
   imports: [CommonModule, ReactiveFormsModule],
   template: `
     <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="flex flex-col space-y-6">
-       <!-- Email Field -->
        <div class="relative group">
          <label class="block text-sm font-bold text-zinc-600 dark:text-zinc-400 mb-2 px-1">Seu E-mail</label>
          <input type="email" formControlName="email"
@@ -21,7 +20,6 @@ import { AuthService } from '../../core/services/auth.service';
          }
        </div>
 
-       <!-- Password Field -->
        <div class="relative group">
          <label class="block text-sm font-bold text-zinc-600 dark:text-zinc-400 mb-2 px-1">Sua Senha</label>
          <input type="password" formControlName="password"
@@ -37,7 +35,7 @@ import { AuthService } from '../../core/services/auth.service';
           </div>
        }
 
-       <button type="submit" 
+       <button type="submit"
                [disabled]="loginForm.invalid || isLoading()"
                class="w-full h-14 bg-indigo-600 hover:bg-indigo-700 disabled:opacity-50 disabled:cursor-not-allowed text-white text-lg font-black rounded-2xl shadow-xl shadow-indigo-600/20 active:scale-95 transition-all flex items-center justify-center space-x-3 mt-6">
          @if (isLoading()) {
@@ -48,7 +46,7 @@ import { AuthService } from '../../core/services/auth.service';
             <span class="text-xl">🚀</span>
          }
        </button>
-       
+
        <div class="text-center pt-2">
          <p class="text-zinc-500 text-sm font-medium">Não tem uma conta? <a href="#" class="text-indigo-600 hover:underline font-bold">Cadastre-se</a></p>
        </div>
@@ -73,9 +71,9 @@ export class LoginComponent {
     if (this.loginForm.valid) {
       this.isLoading.set(true);
       this.errorMsg.set(null);
-      
+
       const { email, password } = this.loginForm.value;
-      
+
       this.auth.login(email, password).subscribe({
         next: () => {
           this.router.navigate(['/dashboard']);

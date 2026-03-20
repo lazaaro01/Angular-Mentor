@@ -16,7 +16,7 @@ import { RouterOutlet } from '@angular/router';
            <h1 class="text-4xl font-extrabold text-zinc-900 dark:text-zinc-50 tracking-tight">Comece sua Jornada</h1>
            <p class="text-zinc-500 font-medium text-lg mt-2">Mentoria platform for tech enthusiasts</p>
         </div>
-        
+
         <router-outlet></router-outlet>
       </div>
     </div>
